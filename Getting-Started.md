@@ -88,7 +88,7 @@ $ RGGEN_HOME=`rggen --show-home`
 $ rggen -c $RGGEN_HOME/sample/sample.yaml $RGGEN_HOME/sample/sample.xls
 ```
 
-You will get RTL ([1][sample rtl 1], [2][sample rtl 2]) and UVM RAL model ([1][sample ral model 1], [2][sample ral model 2]).
+You will get two sample RTL ([1][sample rtl 1], [2][sample rtl 2]) and two sample UVM RAL models ([1][sample ral model 1], [2][sample ral model 2]).
 
 [sample configuration file]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample.yaml
 [sample register map]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample.xls
