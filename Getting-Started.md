@@ -6,7 +6,7 @@ This document will describe how to generate source code and hot to use the gener
 * [[Writing A Register Map Spreadsheet Document|Getting Started#writing a register map spreadsheet document]]
 * [[Generating Source Code|Getting Started#generating source code]]
 * [[Using Generated Source Code With Your Design|Getting Started#using generated source code with your design]]
-* [[Try RgGen!|Getting Started#try rggen]]
+* [[Trying RgGen!|Getting Started#trying rggen]]
 
 ## Writing A Configuration File
 
