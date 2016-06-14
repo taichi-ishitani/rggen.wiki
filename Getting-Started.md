@@ -2,9 +2,9 @@
 
 This document will describe how to generate source code and hot to use the generated source code with your design.
 
-* [[Writing A Configuration File|Getting Started#Writing A Configuration File]]
+* [[Writing A Configuration File|Getting Started#writing a Configuration file]]
 * [[Writing A Register Map Spreadsheet Document|Getting Started#Writing A Register Map Spreadsheet Document]]
-* [[Generating Source Code|Getting Started#Generating Source Code]]
+* [[Generating Source Code|Getting Started#generating source code]]
 
 ## Writing A Configuration File
 
