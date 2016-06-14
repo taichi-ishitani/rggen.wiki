@@ -4,6 +4,7 @@ This document will describe how to generate source code and hot to use the gener
 
 * [Writing A Configuration File](#Writing A Configuration File)
 * [Writing A Register Map Spreadsheet Document](#Writing A Register Map Spreadsheet Document)
+* [Generating Source Code](#Generating Source Code)
 
 ## Writing A Configuration File
 
@@ -30,3 +31,33 @@ Attributes has their default values. Therefore, you only have to describe attrib
 ## Writing A Register Map Spreadsheet Document
 
 You can write the register map document for your design by using spreadsheet document and give RgGen your register map document directory. Supported spreadsheet formats are XLSX, XLS, ODS and CSV. To know the default format of register map format, see [[this page|Default Register Map Format]].
+
+## Generating Source Code
+
+To generate source code from your register map spreadsheet document, use this command:
+
+```
+$ rggen your_register_map.xls
+```
+
+If you have a configuration file, you need to give your configuration file by using `-c/--configuration` option like below:
+
+```
+$ rggen --configuration your_configuration.yaml your_register_map.xls
+```
+
+By default, RgGen will generate SystemVerilog RTL code under `rtl` directory and UVM RAL model under `ral` directory. Then, generated files are named according below rule:
+
+* SystemVerilog RTL<br>
+`your_block_name`.sv
+
+* UVM RAL model<br>
+`your_block_name`_ral_pkg.sv
+
+By default, RgGen will generate source code under the current directory. You can use `-o/--output` option to change the output directory like below:
+
+```
+$ rggen --output your_output_directory your_register_map.xls
+```
+
+In this case, RgGen will generate source code under `your_output_directory/rtl` and `your_output_directory/ral`.
