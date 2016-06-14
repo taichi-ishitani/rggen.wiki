@@ -5,6 +5,7 @@ This document will describe how to generate source code and hot to use the gener
 * [[Writing A Configuration File|Getting Started#writing a Configuration file]]
 * [[Writing A Register Map Spreadsheet Document|Getting Started#writing a register map spreadsheet document]]
 * [[Generating Source Code|Getting Started#generating source code]]
+* [[Using Generated Source Code With Your Design|Getting Started#using generated source code with your design]]
 
 ## Writing A Configuration File
 
@@ -61,3 +62,18 @@ $ rggen --output your_output_directory your_register_map.xls
 ```
 
 In this case, RgGen will generate source code under `your_output_directory/rtl` and `your_output_directory/ral`.
+
+## Using Generated Source Code With Your Design
+
+RgGen has base RTL modules and base RAL model class library to build generated source code and this library is placed on the install directory of RgGen. Therefore, you need to add this library to your simulation or synthesis command like below:
+
+```
+$ RGGEN_HOME=`rggen --show-home`
+$ simulator \
+  -f $RGGEN_HOME/rtl/compile.f \
+  rtl/your_block.sv \
+  your_design.v \
+  -f $RGGEN_HOME/ral/compile.f \
+  ral/your_block_ral_pkg.sv \
+  your_test_bench.sv
+```
