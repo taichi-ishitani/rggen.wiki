@@ -6,6 +6,7 @@ This document will describe how to generate source code and hot to use the gener
 * [[Writing A Register Map Spreadsheet Document|Getting Started#writing a register map spreadsheet document]]
 * [[Generating Source Code|Getting Started#generating source code]]
 * [[Using Generated Source Code With Your Design|Getting Started#using generated source code with your design]]
+* [[Try RgGen!|Getting Started#try rggen]]
 
 ## Writing A Configuration File
 
@@ -77,3 +78,21 @@ $ simulator \
   ral/your_block_ral_pkg.sv \
   your_test_bench.sv
 ```
+
+## Trying RgGen!
+
+RgGen has [a sample configuration file][sample configuration file] and [a sample register map][sample register map]. You can try RgGen by using these file like below:
+
+```
+$ RGGEN_HOME=`rggen --show-home`
+$ rggen -c $RGGEN_HOME/sample/sample.yaml $RGGEN_HOME/sample/sample.xls
+```
+
+You will get RTL ([1][sample rtl 1], [2][sample rtl 2]) and UVM RAL model ([1][sample ral model 1], [2][sample ral model 2]).
+
+[sample configuration file]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample.yaml
+[sample register map]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample.xls
+[sample rtl 1]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_0.sv
+[sample rtl 2]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_1.sv
+[sample ral model 1]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_0_ral_pkg.sv
+[sample ral model 2]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_1_ral_pkg.sv
