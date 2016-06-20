@@ -59,3 +59,17 @@ If some registers are located on the same offset address, these are *shadow regi
 
 ### External
 
+If you want to use an address range for an external module, e.g. an another register block, SRAM, FIFO, etc., you can set this value to `true` and then the generated RTL will have an interface for this external module.
+
+## Attributes of Bit Field
+
+### Bit Assigment
+
+### Field Name
+
+### Type
+
+### Initial Value
+
+### Reference
+
