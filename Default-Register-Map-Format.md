@@ -21,3 +21,38 @@ By default, RgGen specifies the default register map format. Following is an exa
 |15  |    |0x30          |register_6   |[2, 4]         |field_0_0:1, field_2_0, field_2_1|        |[7:0]         |field_6_0 |rw  |0           |         |
 |16  |    |0x40 - 0x5F   |register_7   |               |                                 |true    |              |          |    |            |         |
 
+## Attributes of Register Block
+
+### Block Name
+
+Specify name of a register block. You need to specify an unique name in the whole of your register map.
+
+### Byte Size
+
+Specify how many bytes in a register block. 
+
+## Attributes of Register
+
+### Offset Address
+
+Specify offset address of a register. If a register contains a single word, you can specify its value like `0x00`. If a register contains multiple words, you can specify its value like `0x00 - 0x1F`.
+
+### Register Name
+
+Specify name of a register. You need to specify an unique name in a whole register block.
+
+### Array Dimension
+
+Specify array dimension of a register. If a register is not an array, you don't need to specify this value.
+
+* Single Dimension Array
+
+If a register is a single dimension array, you can specify its value like `[2]`.
+
+* Multiple Dimensions Array
+
+If a register is a multiple dimensions array, you can specify its value like `[2, 4]`. In addition, you can a multiple dimensions array only when a register is a shadow register.
+
+### Shadow Index
+
+### External
