@@ -55,4 +55,7 @@ If a register is a multiple dimensions array, you can specify its value like `[2
 
 ### Shadow Index
 
+If some registers are located on the same offset address, these are *shadow registers*. To distinguish these registers, you need to specify bit field(s) used as shadow index of a shadow register. You can specify is value by using a combination of special index field(s) and array index field(s) like `special_index:0, array_index_0, array_index_1`. In the case of above example, you can access the register_6[1][3] only when the field_0_0 is 1, the field_2_0 is 1 and the field_2_1 is 3.
+
 ### External
+
