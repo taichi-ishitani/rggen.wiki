@@ -63,13 +63,30 @@ If you want to use an address range for an external module, e.g. an another regi
 
 ## Attributes of Bit Field
 
-### Bit Assigment
+### Bit Assignment
+
+Specify bit assignment of a bit field in a register. You can specify its value like `[0]` or `[7:0]`.
 
 ### Field Name
 
+Specify name of a bit field. You need to specify an unique name in a whole register block.
+
 ### Type
+
+Specify type of a bit field. By default, you can specify below bit field types:
+
+|Type Name|Description       |Note                                                             |
+|:--------|:-----------------|:----------------------------------------------------------------|
+|rw       |Read, Write       |                                                                 |
+|ro       |Read Only         |                                                                 |
+|w0c/w1c  |Write 0/1 to Clear|A field is treated as a ISR(*) when it has a reference bit field.|
+|w0s/w1s  |Write 0/1 to Set  |                                                                 |
+(*) Interrupt Status Register
 
 ### Initial Value
 
+Specify the value after reset. You can specify an integral value.
+
 ### Reference
 
+Specify a bit field referred by this bit field. The specified bit field will be used as IER (Interrupt Enable Register), for example. Currently, you can use this value only when type of bit field is w0c or w1c.
