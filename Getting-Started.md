@@ -32,7 +32,7 @@ Attributes has their default values. Therefore, you only have to describe attrib
 
 ## Writing A Register Map Spreadsheet Document
 
-You can write the register map document for your design by using spreadsheet document and give RgGen your register map document directory. Supported spreadsheet formats are XLSX, XLS, ODS and CSV. To know the default format of register map format, see [[this page|Default Register Map Format]].
+You can write the register map document for your design by using spreadsheet document and give RgGen your register map document directly. Supported spreadsheet formats are XLSX, XLS, ODS and CSV. To know the default format of register map format, see [[this page|Default Register Map Format]].
 
 ## Generating Source Code
 
