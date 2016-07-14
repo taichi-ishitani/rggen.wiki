@@ -17,9 +17,11 @@ By default, RgGen specifies the default register map format. Following is an exa
 |11  |    |              |             |               |                                 |        |[0]           |field_3_1 |w1s |0           |         |
 |12  |    |0x10          |register_4   |               |                                 |        |[8]           |field_4_0 |w0c |0           |field_0_0|
 |13  |    |              |             |               |                                 |        |[0]           |field_4_1 |w1c |0           |field_0_1|
-|14  |    |0x20 - 0x2F   |register_5   |[4]            |                                 |        |[7:0]         |field_5_0 |rw  |0           |         |
-|15  |    |0x30          |register_6   |[2, 4]         |field_0_0:1, field_2_0, field_2_1|        |[7:0]         |field_6_0 |rw  |0           |         |
-|16  |    |0x40 - 0x5F   |register_7   |               |                                 |true    |              |          |    |            |         |
+|14  |    |0x14          |register_5   |               |                                 |        |[8]           |field_5_0 |rwl |0           |field_0_0|
+|15  |    |              |             |               |                                 |        |[0]           |field_6_1 |rwe |0           |field_0_1|
+|16  |    |0x20 - 0x2F   |register_6   |[4]            |                                 |        |[7:0]         |field_6_0 |rw  |0           |         |
+|17  |    |0x30          |register_7   |[2, 4]         |field_0_0:1, field_2_0, field_2_1|        |[7:0]         |field_7_0 |rw  |0           |         |
+|18  |    |0x40 - 0x5F   |register_8   |               |                                 |true    |              |          |    |            |         |
 
 ## Attributes of Register Block
 
@@ -75,12 +77,14 @@ Specify name of a bit field. You need to specify an unique name in a whole regis
 
 Specify type of a bit field. By default, you can specify below bit field types:
 
-|Type Name|Description       |Note                                                             |
-|:--------|:-----------------|:----------------------------------------------------------------|
-|rw       |Read, Write       |                                                                 |
-|ro       |Read Only         |                                                                 |
-|w0c/w1c  |Write 0/1 to Clear|A field is treated as a ISR(*) when it has a reference bit field.|
-|w0s/w1s  |Write 0/1 to Set  |                                                                 |
+|Type Name|Description            |Note                                                             |
+|:--------|:----------------------|:----------------------------------------------------------------|
+|rw       |Read, Write            |                                                                 |
+|ro       |Read Only              |                                                                 |
+|w0c/w1c  |Write 0/1 to Clear     |A field is treated as a ISR(*) when it has a reference bit field.|
+|w0s/w1s  |Write 0/1 to Set       |                                                                 |
+|rwl      |Read, Write with Lock  |Can be written only when its reference (lock) bit field is 0.    |
+|rwe      |Read, Write with Enable|Can be wretten only when its reference (eanble) bit field is 1.  |
 (*) Interrupt Status Register
 
 ### Initial Value
@@ -89,4 +93,4 @@ Specify the value after reset. You can specify an integral value.
 
 ### Reference
 
-Specify a bit field referred by this bit field. The specified bit field will be used as IER (Interrupt Enable Register), for example. Currently, you can use this value only when type of bit field is w0c or w1c.
+Specify a bit field referred by this bit field. The specified bit field will be used as IER (Interrupt Enable Register), for example. Currently, you can use this value only when type of bit field is w0c, w1c, rwl or rwe.
