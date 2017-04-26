@@ -48,13 +48,13 @@ If you have a configuration file, you need to give your configuration file by us
 $ rggen --configuration your_configuration.yaml your_register_map.xls
 ```
 
-By default, RgGen will generate SystemVerilog RTL code under `rtl` directory and UVM RAL model under `ral` directory. Then, generated files are named according below rule:
+By default, RgGen will generate SystemVerilog RTL, UVM RAL model and C header file. Below table shows naming rule and output directory.
 
-* SystemVerilog RTL<br>
-`your_block_name`.sv
-
-* UVM RAL model<br>
-`your_block_name`_ral_pkg.sv
+| Kind              | Naming Rule                  | Output Directory |
+|:------------------|:-----------------------------|:-----------------|
+| SystemVerilog RTL | `your_block_name`.sv         | rtl              |
+| UVM RAL Model     | `your_block_name`_ral_pkg.sv | ral              |
+| C Header File     | `your_block_name`.h          | c_header         |
 
 By default, RgGen will generate source code under the current directory. You can use `-o/--output` option to change the output directory like below:
 
@@ -66,7 +66,15 @@ In this case, RgGen will generate source code under `your_output_directory/rtl` 
 
 ## Using Generated Source Code With Your Design
 
-RgGen has base RTL modules and base RAL model class library to build generated source code and this library is placed on the install directory of RgGen. Therefore, you need to add this library to your simulation or synthesis command like below:
+RgGen has building blocks for the generated source code. You can get the building blocks from below path:
+
+| Kind              | Path            |
+|:------------------|:----------------|
+| SystemVerilog RTL | $RGGEN_HOME/rtl |
+| UVM RAL Model     | $RGGEN_HOME/ral |
+| C Header File     | $RGGEN_HOME/c   |
+
+Therefore, you need to add the building blocks to your simulation, synthesis or compile command like below:
 
 ```
 $ RGGEN_HOME=`rggen --show-home`
@@ -77,6 +85,7 @@ $ simulator \
   -f $RGGEN_HOME/ral/compile.f \
   ral/your_block_ral_pkg.sv \
   your_test_bench.sv
+$ gcc -I $RGGEN_HOME/c -I c_header your_code.c
 ```
 
 ## Trying RgGen!
@@ -88,7 +97,7 @@ $ RGGEN_HOME=`rggen --show-home`
 $ rggen -c $RGGEN_HOME/sample/sample.yaml $RGGEN_HOME/sample/sample.xls
 ```
 
-You will get two sample RTL ([1][sample rtl 1], [2][sample rtl 2]) and two sample UVM RAL models ([1][sample ral model 1], [2][sample ral model 2]).
+You will get two sample RTL ([1][sample rtl 1], [2][sample rtl 2]), two sample UVM RAL models ([1][sample ral model 1], [2][sample ral model 2]) and two sample C header files ([1][sample c header file 1], [2][sample c header file 2]).
 
 [sample configuration file]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample.yaml
 [sample register map]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample.xls
@@ -96,3 +105,5 @@ You will get two sample RTL ([1][sample rtl 1], [2][sample rtl 2]) and two sampl
 [sample rtl 2]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_1.sv
 [sample ral model 1]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_0_ral_pkg.sv
 [sample ral model 2]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_1_ral_pkg.sv
+[sample c header file 1]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_0.h
+[sample c header file 2]:https://github.com/taichi-ishitani/rggen/blob/master/sample/sample_1.h
