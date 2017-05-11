@@ -66,13 +66,13 @@ In this case, RgGen will generate source code under `your_output_directory/rtl` 
 
 ## Using Generated Source Code With Your Design
 
-RgGen has building blocks for the generated source code. You can get the building blocks from below path:
+RgGen has building blocks for the generated source code. You can get the building blocks from below path or GitHub repositories:
 
-| Kind              | Path            |
-|:------------------|:----------------|
-| SystemVerilog RTL | $RGGEN_HOME/rtl |
-| UVM RAL Model     | $RGGEN_HOME/ral |
-| C Header File     | $RGGEN_HOME/c   |
+| Kind              | Path                 | GitHub Repository                                                |
+|:------------------|:---------------------|------------------------------------------------------------------|
+| SystemVerilog RTL | $RGGEN_HOME/rtl      | https://github.com/taichi-ishitani/rggen-building-block-rtl      |
+| UVM RAL Model     | $RGGEN_HOME/ral      | https://github.com/taichi-ishitani/rggen-building-block-ral      |
+| C Header File     | $RGGEN_HOME/c_header | https://github.com/taichi-ishitani/rggen-building-block-c_header |
 
 Therefore, you need to add the building blocks to your simulation, synthesis or compile command like below:
 
