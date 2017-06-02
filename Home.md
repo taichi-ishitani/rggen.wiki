@@ -1,6 +1,6 @@
 # RgGen
 
-RgGen is a code generation tool for SoC/IP/FPGA engineers. RgGen enables them to generate source code for control/status registers for their design, e.g. RTL, UVM RAL model, C header file, from its register map spreadsheet document.
+RgGen is a code generator tool for SoC/IP/FPGA/RTL engineers. RgGen generates source files for control/status registers, e.g. RTL, UVM RAL model, C header file, from its register map spreadsheet document.
 
 * [[Getting Started|Getting Started]]
 * [[Default Configurable Attributes|Default Configurable Attributes]]
