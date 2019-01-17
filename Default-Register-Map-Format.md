@@ -94,11 +94,10 @@ Specify type of a bit field. By default, you can specify below bit field types:
 |:--------|:----------------------|:----------------------------------------------------------------|
 |rw       |Read, Write            |                                                                 |
 |ro       |Read Only              |                                                                 |
-|w0c/w1c  |Write 0/1 to Clear     |A field is treated as a ISR(*) when it has a reference bit field.|
+|w0c/w1c  |Write 0/1 to Clear     |                                                                 |
 |w0s/w1s  |Write 0/1 to Set       |                                                                 |
 |rwl      |Read, Write with Lock  |Can be written only when its reference (lock) bit field is 0.    |
 |rwe      |Read, Write with Enable|Can be wretten only when its reference (eanble) bit field is 1.  |
-(*) Interrupt Status Register
 
 ### Initial Value
 
