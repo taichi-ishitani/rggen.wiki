@@ -15,14 +15,13 @@ By default, RgGen specifies the default register map format. Following is an exa
 |9   |    |              |             |               |                                           |[15:0]        |field_2_1 |rw  |0           |         |
 |10  |    |0x0c          |register_3   |               |                                           |[8]           |field_3_0 |w0s |0           |         |
 |11  |    |              |             |               |                                           |[0]           |field_3_1 |w1s |0           |         |
-|12  |    |0x10          |register_4   |               |                                           |[8]           |field_4_0 |w0c |0           |field_0_0|
-|13  |    |              |             |               |                                           |[0]           |field_4_1 |w1c |0           |field_0_1|
+|12  |    |0x10          |register_4   |               |                                           |[8]           |field_4_0 |w0c |0           |         |
+|13  |    |              |             |               |                                           |[0]           |field_4_1 |w1c |0           |         |
 |14  |    |0x14          |register_5   |               |                                           |[8]           |field_5_0 |rwl |0           |field_0_0|
 |15  |    |              |             |               |                                           |[0]           |field_6_1 |rwe |0           |field_0_1|
 |16  |    |0x20 - 0x2F   |register_6   |[4]            |                                           |[7:0]         |field_6_0 |rw  |0           |         |
 |17  |    |0x30          |register_7   |[2, 4]         |indirect: field_0_0:1, field_2_0, field_2_1|[7:0]         |field_7_0 |rw  |0           |         |
 |18  |    |0x40 - 0x5F   |register_8   |               |external                                   |              |          |    |            |         |
-
 
 ## Attributes of Register Block
 
@@ -105,4 +104,4 @@ Specify the value after reset. You can specify an integral value.
 
 ### Reference
 
-Specify a bit field referred by this bit field. The specified bit field will be used as IER (Interrupt Enable Register), for example. Currently, you can use this value only when type of bit field is w0c, w1c, rwl or rwe.
+Specify a bit field referred by this bit field. Currently, you can use this value only when type of bit field is rwl or rwe.
